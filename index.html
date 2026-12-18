@@ -373,7 +373,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   <div class="wrap">
     <div class="cta reveal">
       <div><h2>¿Necesita ayuda ahora?</h2><p>Llámenos. Le atendemos con gusto y sin compromiso.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap" id="ctaBtns"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span id="ctaBtns" style="display:contents"></span><a class="btn line js-wa hidden" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
   </div>
 </section>
@@ -411,6 +411,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   document.getElementById('topTels').innerHTML = sucs.map(function (s) { return '<a href="tel:' + tel(s.telefono) + '">' + esc(s.nombre.split('·').pop().replace(/^Sucursal\s+/i, '').trim()) + ' ' + esc(s.telefono) + '</a>'; }).join(' &nbsp;·&nbsp; ');
 
   var wa = digits(C.WHATSAPP);
+  if (wa) document.getElementById('topTels').innerHTML += ' &nbsp;·&nbsp; <a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + wa.slice(-8, -4) + '-' + wa.slice(-4) + '</a>';
   if (wa) document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola, quisiera información sobre los servicios de Funeraria La Popular.'); a.classList.remove('hidden'); });
 
 
@@ -437,6 +438,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
             '<div class="kv"><div><small>Valor del plan</small><b>' + money(p.total) + '</b></div><div><small>Pagado</small><b style="color:#1f7a3a">' + money(p.pagado) + '</b></div><div><small>Saldo</small><b>' + money(p.saldo) + '</b></div><div><small>Cuota mensual</small><b>' + money(p.cuota) + '</b></div><div><small>Día de pago</small><b>' + esc(p.diaPago) + ' de cada mes</b></div></div>' +
             '<div class="pbar"><i style="width:' + pct.toFixed(1) + '%"></i></div><div style="color:var(--mut);margin-top:4px;font-size:14px">' + pct.toFixed(0) + '% pagado</div>' +
             (p.atraso ? '<p style="color:#a12b2b;margin:12px 0 0"><b>Pendiente: ' + money(p.atraso) + '</b></p>' : '') +
+            (p.estado === 'Activo' && digits(C.WHATSAPP) ? '<p style="margin:14px 0 0"><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/' + digits(C.WHATSAPP) + '?text=' + encodeURIComponent('Hola, soy ' + r.nombre + '. Quisiera información sobre el pago de mi plan ' + p.numero + '.') + '">Escribir por WhatsApp</a></p>' : '') +
             (p.pagos.length ? '<table class="pays"><tr><th>Recibo</th><th>Fecha</th><th class="r">Monto</th></tr>' + p.pagos.map(function (g) { return '<tr><td>' + esc(g.numero) + '</td><td>' + fdate(g.fecha) + '</td><td class="r">' + money(g.monto) + '</td></tr>'; }).join('') + '</table>' : '<p style="color:var(--mut)">Aún no hay abonos registrados.</p>') + '</div>';
         });
         res.innerHTML = h;
