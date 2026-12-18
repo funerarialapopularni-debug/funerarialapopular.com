@@ -64,12 +64,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gol
     <h2>Conectar con GitHub</h2>
     <p class="ayuda">El editor guarda los cambios directamente en la página. Para eso necesita una <b>llave (token) de GitHub</b> de la cuenta de la funeraria. Solo se hace una vez por computadora.</p>
     <ol class="pasos">
-      <li>Entre a GitHub con la cuenta <b>funerarialapopularni-debug</b>.</li>
-      <li>Vaya a <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
-      <li>Nombre: <i>Editor Web</i>. En <b>Repository access</b> elija <i>Only select repositories</i> → <b>funerarialapopular.com</b>.</li>
-      <li>En <b>Permissions → Contents</b> elija <b>Read and write</b>. Cree el token y cópielo.</li>
+      <li>Entre a GitHub con la cuenta <b>funerarialapopularni-debug</b>. <i>(GitHub solo está en inglés; abajo le indico qué botón tocar.)</i></li>
+      <li>Toque su foto arriba a la derecha → <b>Configuración</b> <i>(Settings)</i> → al final del menú izquierdo <b>Opciones de desarrollador</b> <i>(Developer settings)</i>.</li>
+      <li>Entre a <b>Llaves de acceso personal</b> <i>(Personal access tokens)</i> → <b>Llaves detalladas</b> <i>(Fine-grained tokens)</i> → <b>Crear llave nueva</b> <i>(Generate new token)</i>.</li>
+      <li>Nombre: <i>Editor Web</i>. Vencimiento <i>(Expiration)</i>: el que prefiera, por ejemplo 1 año.</li>
+      <li>En <b>Acceso a repositorios</b> <i>(Repository access)</i> elija <b>Solo repositorios seleccionados</b> <i>(Only select repositories)</i> → <b>funerarialapopular.com</b>.</li>
+      <li>En <b>Permisos</b> <i>(Permissions)</i> → <b>Contenido</b> <i>(Contents)</i> elija <b>Lectura y escritura</b> <i>(Read and write)</i>.</li>
+      <li>Toque <b>Crear llave</b> <i>(Generate token)</i>, cópiela y péguela aquí abajo. GitHub la muestra una sola vez.</li>
     </ol>
-    <label style="margin-top:14px">Token de GitHub<input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <label style="margin-top:14px">Llave (token) de GitHub<input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"></label>
     <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink)"><input type="checkbox" id="recordar" checked style="width:auto"> Recordar en esta computadora (no lo marque en computadoras ajenas)</label>
     <button class="btn gold" onclick="conectar()">Conectar y cargar la página</button>
   </div>
@@ -131,14 +134,14 @@ function b64aTexto(b64) { var bin = atob(b64.replace(/\s/g, '')), bytes = new Ui
 function textoAb64(t) { var bytes = new TextEncoder().encode(t), bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
 async function gh(ruta, opts) {
   var r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + ruta, Object.assign({ headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json' }, cache: 'no-store' }, opts || {}));
-  if (r.status === 401) throw new Error('El token no es válido o ya venció. Cree uno nuevo.');
-  if (r.status === 403 || r.status === 404) throw new Error('El token no tiene permiso sobre el repositorio ' + REPO + '. Revise que tenga Contents: Read and write.');
-  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  if (r.status === 401) throw new Error('La llave (token) no es válida o ya venció. Cree uno nuevo.');
+  if (r.status === 403 || r.status === 404) throw new Error('La llave (token) no tiene permiso sobre el repositorio ' + REPO + '. Revise que tenga Contenido (Contents): Lectura y escritura (Read and write).');
+  if (!r.ok) throw new Error('GitHub respondió con el error ' + r.status);
   return r.json();
 }
 async function conectar() {
   TOKEN = document.getElementById('tok').value.trim();
-  if (!TOKEN) return aviso('Pegue el token de GitHub.', 'bad');
+  if (!TOKEN) return aviso('Pegue la llave (token) de GitHub.', 'bad');
   if (document.getElementById('recordar').checked) try { localStorage.setItem('flp_editor_token', TOKEN); } catch (e) {}
   await cargar();
 }
