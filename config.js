@@ -12,7 +12,7 @@ window.FUNERARIA = {
   // Enlace del sistema para el personal
   APP_URL: 'https://app.funerarialapopular.com',
   SUCURSALES: [
-    { nombre: 'Casa matriz · Chinandega', direccion: 'Puente Los Millonarios 1 c. abajo, esquina La Retirada, Colonia Roberto González, Chinandega', telefono: '2341-7705' },
+    { nombre: 'Sucursal Chinandega', direccion: 'Puente Los Millonarios 1 c. abajo, esquina La Retirada, Colonia Roberto González, Chinandega', telefono: '2341-7705' },
     { nombre: 'Sucursal El Viejo', direccion: 'Casa cural ½ c. al norte, ½ c. abajo, El Viejo, Chinandega', telefono: '2344-1328' }
   ]
 };
