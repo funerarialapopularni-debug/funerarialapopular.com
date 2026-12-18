@@ -25,6 +25,7 @@ window.FUNERARIA = {
     "pasosTitulo": "Así trabajamos con su familia",
     "nosotrosTitulo": "Una funeraria de aquí, para nuestra gente",
     "nosotrosP1": "En Funeraria La Popular sabemos que perder a un ser querido es de los momentos más duros de la vida. Por eso tratamos a cada familia como trataríamos a la nuestra: con respeto, paciencia y palabras claras.",
+    "fotoTexto": "Nuestra funeraria: aquí le atendemos con respeto y dignidad.",
     "nosotrosP2": "Tenemos una sucursal en Chinandega y otra en El Viejo, para estar cerca cuando nos necesite. También ofrecemos planes para que pueda prepararse con tiempo y pagar poco a poco.",
     "ctaTitulo": "¿Necesita ayuda ahora?",
     "ctaTexto": "Llámenos. Le atendemos con gusto y sin compromiso."
