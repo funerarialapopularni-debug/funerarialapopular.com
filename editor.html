@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor Web · Funeraria La Popular</title>
+<link rel="icon" href="https://funerarialapopular.com/img/favicon.png?v=2" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#12291c;--green2:#1d3f2a;--gold:#b8862b;--gold2:#e2b54e;--paper:#f3ecdd;--card:#fffcf5;--ink:#33291d;--mut:#7a6d58;--line:#e3d7bd;--bad:#a8402f;--ok:#3f7a3a;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lato',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+header{background:var(--green);color:#f3e7c6;padding:14px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+header img{height:46px}
+header b{font-family:'Cinzel',serif;font-size:18px;display:block}
+header small{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold2)}
+header .sp{flex:1}
+.btn{border:0;border-radius:3px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:14px;cursor:pointer;background:var(--green);color:#f3e7c6}
+.btn:hover{background:var(--green2)}
+.btn.gold{background:linear-gradient(180deg,#d4a440,#b07e22);color:#fff}
+.btn.light{background:#efe6d2;color:var(--ink);border:1px solid #e3d5b6}
+.btn.sm{padding:5px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+main{max-width:1000px;margin:0 auto;padding:24px 18px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:18px;box-shadow:0 12px 26px -20px rgba(60,40,10,.45)}
+.card h2{font-family:var(--serif);font-size:26px;color:var(--green);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2:before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.card .ayuda{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:12px}
+input,textarea{font:inherit;font-weight:400;color:var(--ink);padding:9px 11px;border:1px solid #dccfb3;border-radius:3px;background:#fff;width:100%}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.item{border:1px dashed #d9c48f;background:#fffaf0;border-radius:3px;padding:12px 12px 2px;margin-bottom:10px;position:relative}
+.item .tools{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.item .num{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:18px;margin-bottom:6px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;box-shadow:0 -8px 20px -12px rgba(0,0,0,.3);z-index:20}
+.msg{padding:10px 14px;border-radius:3px;margin-bottom:14px;font-size:14px}
+.msg.ok{background:#e4efdf;color:#2f5a2b;border-left:3px solid var(--ok)}
+.msg.bad{background:#f6e0d9;color:#8f3324;border-left:3px solid var(--bad)}
+.msg.info{background:#fbf3e1;color:#6b5530;border-left:3px solid var(--gold)}
+.pasos{margin:0;padding-left:20px;color:var(--mut);font-size:14px;line-height:1.7}
+.hidden{display:none!important}
+#prev{position:fixed;inset:0;background:rgba(10,18,12,.85);z-index:50;display:flex;flex-direction:column;padding:16px}
+#prev .top{display:flex;justify-content:space-between;align-items:center;color:#f3e7c6;margin-bottom:10px;font-family:var(--serif);font-size:22px}
+#prev iframe{flex:1;border:0;background:#fff;border-radius:4px}
+@media(max-width:700px){.g2{grid-template-columns:1fr}header small{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://funerarialapopular.com/img/emblema.png?v=2" alt="">
+  <div><b>Editor Web</b><small>Funeraria La Popular · funerarialapopular.com</small></div>
+  <div class="sp"></div>
+  <button class="btn light sm hidden" id="bSalir" onclick="olvidar()">Desconectar</button>
+</header>
+
+<main>
+  <div id="aviso"></div>
+
+  <!-- Paso 1: conectar -->
+  <div class="card" id="cConectar">
+    <h2>Conectar con GitHub</h2>
+    <p class="ayuda">El editor guarda los cambios directamente en la página. Para eso necesita una <b>llave (token) de GitHub</b> de la cuenta de la funeraria. Solo se hace una vez por computadora.</p>
+    <ol class="pasos">
+      <li>Entre a GitHub con la cuenta <b>funerarialapopularni-debug</b>.</li>
+      <li>Vaya a <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+      <li>Nombre: <i>Editor Web</i>. En <b>Repository access</b> elija <i>Only select repositories</i> → <b>funerarialapopular.com</b>.</li>
+      <li>En <b>Permissions → Contents</b> elija <b>Read and write</b>. Cree el token y cópielo.</li>
+    </ol>
+    <label style="margin-top:14px">Token de GitHub<input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink)"><input type="checkbox" id="recordar" checked style="width:auto"> Recordar en esta computadora (no lo marque en computadoras ajenas)</label>
+    <button class="btn gold" onclick="conectar()">Conectar y cargar la página</button>
+  </div>
+
+  <!-- Paso 2: editar -->
+  <div id="cEditar" class="hidden">
+    <div class="card"><h2>Datos generales</h2><p class="ayuda">Nombre, frase y WhatsApp que salen en toda la página.</p>
+      <div class="g2"><label>Nombre<input data-k="NOMBRE"></label><label>Frase (lema)<input data-k="LEMA"></label></div>
+      <label>WhatsApp (solo números, con 505)<input data-k="WHATSAPP" inputmode="numeric" placeholder="50583847460"></label>
+    </div>
+    <div class="card"><h2>Sucursales</h2><p class="ayuda">Salen en la sección "Visítenos", en los botones de llamar y en el pie de página.</p>
+      <div id="lSUCURSALES"></div><button class="btn light sm" onclick="agregar('SUCURSALES')">＋ Agregar sucursal</button></div>
+    <div class="card"><h2>Portada</h2>
+      <div class="g2"><label>Título (primera parte)<input data-t="heroTitulo"></label><label>Título (parte en dorado)<input data-t="heroResaltado"></label></div>
+      <label>Texto de bienvenida<textarea data-t="heroTexto"></textarea></label></div>
+    <div class="card"><h2>Versículo</h2>
+      <label>Texto<textarea data-t="versiculo"></textarea></label><label>Cita<input data-t="versiculoCita"></label></div>
+    <div class="card"><h2>El servicio</h2>
+      <label>Título<input data-t="servicioTitulo"></label><label>Párrafo 1<textarea data-t="servicioP1"></textarea></label><label>Párrafo 2<textarea data-t="servicioP2"></textarea></label>
+      <div class="g2"><label>Título de la tarjeta<input data-t="incluyeTitulo"></label><label>Subtítulo<input data-t="incluyeSub"></label></div>
+      <p class="ayuda" style="margin-top:6px"><b>Lo que incluye</b> (el ícono se elige solo según la palabra: ataúd, acompañamiento, carroza, sillas…)</p>
+      <div id="lINCLUYE"></div><button class="btn light sm" onclick="agregar('INCLUYE')">＋ Agregar</button>
+      <label style="margin-top:12px">Nota sobre la carroza<textarea data-t="notaCarroza"></textarea></label></div>
+    <div class="card"><h2>Otros servicios</h2><label>Título de la sección<input data-t="otrosTitulo"></label>
+      <div id="lSERVICIOS"></div><button class="btn light sm" onclick="agregar('SERVICIOS')">＋ Agregar servicio</button></div>
+    <div class="card"><h2>Cómo trabajamos</h2><label>Título de la sección<input data-t="pasosTitulo"></label>
+      <div id="lPASOS"></div><button class="btn light sm" onclick="agregar('PASOS')">＋ Agregar paso</button></div>
+    <div class="card"><h2>Nosotros</h2><label>Título<input data-t="nosotrosTitulo"></label>
+      <label>Párrafo 1<textarea data-t="nosotrosP1"></textarea></label><label>Párrafo 2<textarea data-t="nosotrosP2"></textarea></label></div>
+    <div class="card"><h2>Preguntas frecuentes</h2><div id="lPREGUNTAS"></div><button class="btn light sm" onclick="agregar('PREGUNTAS')">＋ Agregar pregunta</button></div>
+    <div class="card"><h2>Llamado final</h2><label>Título<input data-t="ctaTitulo"></label><label>Texto<input data-t="ctaTexto"></label></div>
+  </div>
+</main>
+
+<div class="barra hidden" id="barra">
+  <button class="btn light" onclick="cargar()">↺ Descartar cambios</button>
+  <button class="btn" onclick="vistaPrevia()">👁 Vista previa</button>
+  <button class="btn gold" id="bPub" onclick="publicar()">Publicar en la página</button>
+</div>
+
+<div id="prev" class="hidden"><div class="top"><span>Vista previa (todavía no publicada)</span><button class="btn light sm" onclick="document.getElementById('prev').classList.add('hidden')">Cerrar ✕</button></div><iframe id="frame"></iframe></div>
+
+<script>
+var REPO = 'funerarialapopularni-debug/funerarialapopular.com', ARCHIVO = 'config.js', SITIO = 'https://funerarialapopular.com/';
+var TOKEN = '', SHA = '', D = null;
+var CAMPOS = {
+  SUCURSALES: [['nombre', 'Nombre', 'input'], ['telefono', 'Teléfono', 'input'], ['direccion', 'Dirección', 'textarea']],
+  INCLUYE: [['titulo', 'Título', 'input'], ['texto', 'Texto', 'input']],
+  SERVICIOS: [['titulo', 'Servicio', 'input'], ['texto', 'Descripción', 'textarea']],
+  PASOS: [['titulo', 'Paso', 'input'], ['texto', 'Descripción', 'textarea']],
+  PREGUNTAS: [['pregunta', 'Pregunta', 'input'], ['respuesta', 'Respuesta', 'textarea']]
+};
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function aviso(txt, tipo) { document.getElementById('aviso').innerHTML = txt ? '<div class="msg ' + (tipo || 'info') + '">' + txt + '</div>' : ''; if (txt) window.scrollTo(0, 0); }
+function b64aTexto(b64) { var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+function textoAb64(t) { var bytes = new TextEncoder().encode(t), bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
+async function gh(ruta, opts) {
+  var r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + ruta, Object.assign({ headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json' }, cache: 'no-store' }, opts || {}));
+  if (r.status === 401) throw new Error('El token no es válido o ya venció. Cree uno nuevo.');
+  if (r.status === 403 || r.status === 404) throw new Error('El token no tiene permiso sobre el repositorio ' + REPO + '. Revise que tenga Contents: Read and write.');
+  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  return r.json();
+}
+async function conectar() {
+  TOKEN = document.getElementById('tok').value.trim();
+  if (!TOKEN) return aviso('Pegue el token de GitHub.', 'bad');
+  if (document.getElementById('recordar').checked) try { localStorage.setItem('flp_editor_token', TOKEN); } catch (e) {}
+  await cargar();
+}
+function olvidar() {
+  try { localStorage.removeItem('flp_editor_token'); } catch (e) {}
+  location.reload();
+}
+async function cargar() {
+  aviso('Cargando el contenido de la página…');
+  try {
+    var j = await gh(ARCHIVO);
+    SHA = j.sha;
+    var t = b64aTexto(j.content);
+    D = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    D.TEXTOS = D.TEXTOS || {};
+    pintar();
+    document.getElementById('cConectar').classList.add('hidden');
+    ['cEditar', 'barra', 'bSalir'].forEach(function (id) { document.getElementById(id).classList.remove('hidden'); });
+    aviso('Listo. Cambie lo que necesite y presione <b>Publicar en la página</b>. Puede revisar antes con <b>Vista previa</b>.', 'ok');
+  } catch (e) {
+    aviso(e.message, 'bad');
+    document.getElementById('cConectar').classList.remove('hidden');
+  }
+}
+function pintar() {
+  document.querySelectorAll('[data-k]').forEach(function (el) { el.value = D[el.dataset.k] || ''; });
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.value = D.TEXTOS[el.dataset.t] || ''; });
+  Object.keys(CAMPOS).forEach(pintarLista);
+}
+function pintarLista(k) {
+  var arr = D[k] = D[k] || [], campos = CAMPOS[k];
+  document.getElementById('l' + k).innerHTML = arr.map(function (it, i) {
+    return '<div class="item"><div class="tools">' +
+      (i ? '<button class="btn light sm" title="Subir" onclick="mover(\'' + k + '\',' + i + ',-1)">↑</button>' : '') +
+      (i < arr.length - 1 ? '<button class="btn light sm" title="Bajar" onclick="mover(\'' + k + '\',' + i + ',1)">↓</button>' : '') +
+      '<button class="btn light sm" title="Quitar" onclick="quitar(\'' + k + '\',' + i + ')">✕</button></div><div class="num">' + (i + 1) + '</div>' +
+      campos.map(function (c) {
+        var v = esc(it[c[0]]), on = 'oninput="D.' + k + '[' + i + '].' + c[0] + '=this.value"';
+        return '<label>' + c[1] + (c[2] === 'textarea' ? '<textarea ' + on + '>' + v + '</textarea>' : '<input value="' + v + '" ' + on + '>') + '</label>';
+      }).join('') + '</div>';
+  }).join('') || '<p class="ayuda">No hay ninguno todavía.</p>';
+}
+function leerFormulario() {
+  document.querySelectorAll('[data-k]').forEach(function (el) { D[el.dataset.k] = el.value.trim(); });
+  document.querySelectorAll('[data-t]').forEach(function (el) { D.TEXTOS[el.dataset.t] = el.value.trim(); });
+  D.WHATSAPP = String(D.WHATSAPP || '').replace(/\D/g, '');
+}
+function agregar(k) { leerFormulario(); var o = {}; CAMPOS[k].forEach(function (c) { o[c[0]] = ''; }); D[k].push(o); pintarLista(k); }
+function quitar(k, i) { if (!confirm('¿Quitar este elemento?')) return; leerFormulario(); D[k].splice(i, 1); pintarLista(k); }
+function mover(k, i, d) { leerFormulario(); var a = D[k], x = a[i]; a[i] = a[i + d]; a[i + d] = x; pintarLista(k); }
+function archivo() {
+  return '/* Contenido de la página web de Funeraria La Popular. Se edita con el Editor Web (editor.html), no a mano. */\nwindow.FUNERARIA = ' + JSON.stringify(D, null, 2) + ';\n';
+}
+async function vistaPrevia() {
+  leerFormulario();
+  try {
+    var j = await gh('index.html'), html = b64aTexto(j.content);
+    html = html.replace('<head>', '<head><base href="' + SITIO + '">').replace('<script src="config.js"></' + 'script>', '<script>' + archivo().replace(/<\/script/gi, '<\\/script') + '</' + 'script>');
+    document.getElementById('frame').srcdoc = html;
+    document.getElementById('prev').classList.remove('hidden');
+  } catch (e) { aviso(e.message, 'bad'); }
+}
+async function publicar() {
+  leerFormulario();
+  if (!D.NOMBRE) return aviso('El nombre no puede quedar vacío.', 'bad');
+  if (!confirm('¿Publicar estos cambios en funerarialapopular.com?')) return;
+  var b = document.getElementById('bPub'); b.disabled = true; b.textContent = 'Publicando…';
+  try {
+    var r = await gh(ARCHIVO, { method: 'PUT', body: JSON.stringify({ message: 'Actualiza contenido desde el Editor Web', content: textoAb64(archivo()), sha: SHA }) });
+    SHA = r.content.sha;
+    aviso('✔ Cambios publicados. La página se actualiza en 1 o 2 minutos: <a href="' + SITIO + '" target="_blank" rel="noopener">abrir funerarialapopular.com</a>', 'ok');
+  } catch (e) {
+    aviso('No se pudo publicar: ' + e.message + (/409|422/.test(e.message) ? ' Alguien más cambió la página; presione Descartar cambios y vuelva a intentar.' : ''), 'bad');
+  }
+  b.disabled = false; b.textContent = 'Publicar en la página';
+}
+(function () {
+  var t = null; try { t = localStorage.getItem('flp_editor_token'); } catch (e) {}
+  if (t) { TOKEN = t; document.getElementById('tok').value = t; cargar(); }
+})();
+</script>
+</body>
+</html>

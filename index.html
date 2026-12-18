@@ -251,8 +251,8 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   <div class="wrap">
     <div class="reveal">
       <span class="kicker">Funeraria La Popular</span>
-      <h1>En los momentos difíciles, <i>no está solo.</i></h1>
-      <p class="lead">Somos una funeraria de Chinandega que acompaña a las familias con respeto, cercanía y dignidad. Nosotros nos encargamos de los detalles para que usted pueda despedirse en paz.</p>
+      <h1><span data-t="heroTitulo">En los momentos difíciles,</span> <i data-t="heroResaltado">no está solo.</i></h1>
+      <p class="lead" data-t="heroTexto">Somos una funeraria de Chinandega que acompaña a las familias con respeto, cercanía y dignidad. Nosotros nos encargamos de los detalles para que usted pueda despedirse en paz.</p>
       <div class="ctas">
         <a class="btn gold" href="#sucursales"><svg><use href="#i-phone"/></svg>Llamar ahora</a>
         <a class="btn line js-wa hidden" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -260,14 +260,14 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
       </div>
       <div class="sign"><div><b>Chinandega</b>Sucursal</div><div><b>El Viejo</b>Sucursal</div></div>
     </div>
-    <div class="arch reveal"><img src="img/logo.png?v=2" alt="Funeraria La Popular"><span class="tag">Acompañándole con respeto y dignidad</span></div>
+    <div class="arch reveal"><img src="img/logo.png?v=2" alt="Funeraria La Popular"><span class="tag" data-t="LEMA">Acompañándole con respeto y dignidad</span></div>
   </div>
 </section>
 
 <div class="verse">
   <div class="wrap reveal">
-    <blockquote>“Bienaventurados los que lloran: porque ellos recibirán consolación.”</blockquote>
-    <cite>Mateo 5:4 · Reina-Valera 1909</cite>
+    <blockquote data-t="versiculo">“Bienaventurados los que lloran: porque ellos recibirán consolación.”</blockquote>
+    <cite data-t="versiculoCita">Mateo 5:4 · Reina-Valera 1909</cite>
   </div>
 </div>
 
@@ -275,30 +275,30 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   <div class="wrap pack">
     <div class="txt reveal">
       <span class="kicker">El servicio</span>
-      <h2>Un solo paquete, sin preocupaciones</h2>
+      <h2 data-t="servicioTitulo">Un solo paquete, sin preocupaciones</h2>
       <div class="orn" style="margin:16px 0 20px;justify-content:flex-start;max-width:200px"><svg><use href="#i-orn"/></svg></div>
-      <p>Cuando una familia nos llama, no tiene que andar sumando por separado. Cada ataúd que ofrecemos ya incluye lo necesario para acompañar a su ser querido.</p>
-      <p>Usted escoge el ataúd y nosotros nos encargamos del resto, con la misma atención en Chinandega y en El Viejo.</p>
+      <p data-t="servicioP1">Cuando una familia nos llama, no tiene que andar sumando por separado. Cada ataúd que ofrecemos ya incluye lo necesario para acompañar a su ser querido.</p>
+      <p data-t="servicioP2">Usted escoge el ataúd y nosotros nos encargamos del resto, con la misma atención en Chinandega y en El Viejo.</p>
       <a class="btn green" href="#sucursales" style="margin-top:10px">Consultar precios</a>
     </div>
     <div class="ticket reveal">
-      <h3>Su servicio incluye</h3>
-      <div class="sub">con cualquier ataúd</div>
-      <ul>
+      <h3 data-t="incluyeTitulo">Su servicio incluye</h3>
+      <div class="sub" data-t="incluyeSub">con cualquier ataúd</div>
+      <ul id="incList">
         <li><svg><use href="#i-casket"/></svg><div><b>El ataúd de su elección</b><span>Varios modelos y acabados en madera.</span></div></li>
         <li><svg><use href="#i-people"/></svg><div><b>Acompañamiento</b><span>Le acompañamos a usted y a su familia durante el servicio.</span></div></li>
         <li><svg><use href="#i-car"/></svg><div><b>Carroza fúnebre</b><span>Sin costo dentro de Chinandega.</span></div></li>
         <li><svg><use href="#i-chair"/></svg><div><b>Sillas</b><span>Para recibir a familiares y amigos.</span></div></li>
       </ul>
-      <div class="note">Fuera de Chinandega la carroza tiene un costo adicional según el lugar. Pregúntenos sin compromiso.</div>
+      <div class="note" data-t="notaCarroza">Fuera de Chinandega la carroza tiene un costo adicional según el lugar. Pregúntenos sin compromiso.</div>
     </div>
   </div>
 </section>
 
 <section class="alt" id="otros">
   <div class="wrap">
-    <div class="head reveal"><span class="kicker">También le ayudamos con</span><h2>Todo lo que necesite</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
-    <div class="svcs reveal">
+    <div class="head reveal"><span class="kicker">También le ayudamos con</span><h2 data-t="otrosTitulo">Todo lo que necesite</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
+    <div class="svcs reveal" id="svcList">
       <div class="svc"><svg><use href="#i-candle"/></svg><h3>Velación</h3><p>Le ayudamos a preparar la velación para acompañar a su ser querido.</p></div>
       <div class="svc"><svg><use href="#i-hands"/></svg><h3>Preparación</h3><p>Atención respetuosa y cuidadosa en cada detalle.</p></div>
       <div class="svc"><svg><use href="#i-car"/></svg><h3>Traslado</h3><p>Traslado en carroza fúnebre con puntualidad y cuidado.</p></div>
@@ -311,8 +311,8 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 
 <section id="pasos">
   <div class="wrap">
-    <div class="head reveal"><span class="kicker">Cómo le acompañamos</span><h2>Así trabajamos con su familia</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
-    <div class="steps">
+    <div class="head reveal"><span class="kicker">Cómo le acompañamos</span><h2 data-t="pasosTitulo">Así trabajamos con su familia</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
+    <div class="steps" id="pasosList">
       <div class="step reveal"><h3>Llámenos</h3><p>Comuníquese con la sucursal más cercana. Le atendemos con calma y le explicamos todo.</p></div>
       <div class="step reveal"><h3>Escoja</h3><p>Le mostramos los ataúdes y le damos el precio del servicio completo, sin sorpresas.</p></div>
       <div class="step reveal"><h3>Nos encargamos</h3><p>Preparamos el traslado, la carroza y las sillas mientras usted está con los suyos.</p></div>
@@ -325,12 +325,12 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   <div class="wrap about">
     <div class="reveal">
       <span class="kicker">Nosotros</span>
-      <h2 style="font-size:clamp(32px,4vw,46px)">Una funeraria de aquí, para nuestra gente</h2>
+      <h2 style="font-size:clamp(32px,4vw,46px)" data-t="nosotrosTitulo">Una funeraria de aquí, para nuestra gente</h2>
       <div class="orn" style="margin:16px 0 20px;justify-content:flex-start;max-width:200px"><svg><use href="#i-orn"/></svg></div>
-      <p class="p1">En Funeraria La Popular sabemos que perder a un ser querido es de los momentos más duros de la vida. Por eso tratamos a cada familia como trataríamos a la nuestra: con respeto, paciencia y palabras claras.</p>
-      <p>Tenemos una sucursal en Chinandega y otra en El Viejo, para estar cerca cuando nos necesite. También ofrecemos planes para que pueda prepararse con tiempo y pagar poco a poco.</p>
+      <p class="p1" data-t="nosotrosP1">En Funeraria La Popular sabemos que perder a un ser querido es de los momentos más duros de la vida. Por eso tratamos a cada familia como trataríamos a la nuestra: con respeto, paciencia y palabras claras.</p>
+      <p data-t="nosotrosP2">Tenemos una sucursal en Chinandega y otra en El Viejo, para estar cerca cuando nos necesite. También ofrecemos planes para que pueda prepararse con tiempo y pagar poco a poco.</p>
     </div>
-    <div class="frame reveal"><div><img src="img/emblema.png?v=2" alt=""><p>“Acompañándole con respeto y dignidad.”</p></div></div>
+    <div class="frame reveal"><div><img src="img/emblema.png?v=2" alt=""><p>“<span data-t="LEMA">Acompañándole con respeto y dignidad</span>.”</p></div></div>
   </div>
 </section>
 
@@ -360,7 +360,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 <section class="alt" id="preguntas">
   <div class="wrap">
     <div class="head reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
-    <div class="faq reveal">
+    <div class="faq reveal" id="faqList">
       <details><summary>¿Qué incluye el precio del ataúd?</summary><p>Cada ataúd se vende como un paquete completo: incluye el acompañamiento, la carroza fúnebre y las sillas.</p></details>
       <details><summary>¿La carroza tiene costo?</summary><p>Dentro de Chinandega la carroza no tiene costo. Fuera de Chinandega tiene un costo adicional según el lugar; con gusto se lo indicamos al momento de cotizar.</p></details>
       <details><summary>¿Puedo pagar con tiempo o en cuotas?</summary><p>Sí. Ofrecemos planes para pagar poco a poco y también puede dejar pagado su ataúd por adelantado. Visítenos o llámenos y le explicamos las opciones.</p></details>
@@ -372,7 +372,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 <section id="contacto">
   <div class="wrap">
     <div class="cta reveal">
-      <div><h2>¿Necesita ayuda ahora?</h2><p>Llámenos. Le atendemos con gusto y sin compromiso.</p></div>
+      <div><h2 data-t="ctaTitulo">¿Necesita ayuda ahora?</h2><p data-t="ctaTexto">Llámenos. Le atendemos con gusto y sin compromiso.</p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><span id="ctaBtns" style="display:contents"></span><a class="btn line js-wa hidden" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
   </div>
@@ -381,7 +381,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><img src="img/logo.png?v=2" alt="Funeraria La Popular" style="width:210px;margin-bottom:12px"><p style="margin:0">Acompañándole con respeto y dignidad.</p></div>
+      <div><img src="img/logo.png?v=2" alt="Funeraria La Popular" style="width:210px;margin-bottom:12px"><p style="margin:0" data-t="LEMA">Acompañándole con respeto y dignidad</p></div>
       <div><h4>Sucursales</h4><div id="ftSucs"></div></div>
       <div><h4>Enlaces</h4><a href="#servicio">El servicio</a><a href="#mi-plan">Consultar mi plan</a><a href="#sucursales">Sucursales</a><a id="appLink" href="#" target="_blank" rel="noopener">Acceso del personal</a></div>
     </div>
@@ -398,6 +398,17 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   var digits = function (t) { return String(t || '').replace(/\D/g, ''); };
   var tel = function (t) { var d = digits(t); return d.length === 8 ? '+505' + d : '+' + d; };
   var sucs = C.SUCURSALES || [];
+
+  /* ---- Contenido editable (config.js, se cambia con el Editor Web) ---- */
+  var T = C.TEXTOS || {};
+  document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'), v = k === 'LEMA' ? C.LEMA : T[k]; if (v) el.textContent = v; });
+  var icono = function (t) { t = String(t || '').toLowerCase();
+    return /vel[aó]/.test(t) ? 'i-candle' : /prepar|cuidad/.test(t) ? 'i-hands' : /trasl|carroza/.test(t) ? 'i-car' : /ata[uú]d|urna/.test(t) ? 'i-casket' : /flor|corona|arreglo/.test(t) ? 'i-flower' : /silla/.test(t) ? 'i-chair' : /acompa/.test(t) ? 'i-people' : 'i-doc'; };
+  var lista = function (arr) { return Array.isArray(arr) && arr.length; };
+  if (lista(C.INCLUYE)) document.getElementById('incList').innerHTML = C.INCLUYE.map(function (x) { return '<li><svg><use href="#' + icono(x.titulo) + '"/></svg><div><b>' + esc(x.titulo) + '</b><span>' + esc(x.texto) + '</span></div></li>'; }).join('');
+  if (lista(C.SERVICIOS)) document.getElementById('svcList').innerHTML = C.SERVICIOS.map(function (x) { return '<div class="svc"><svg><use href="#' + icono(x.titulo) + '"/></svg><h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p></div>'; }).join('');
+  if (lista(C.PASOS)) document.getElementById('pasosList').innerHTML = C.PASOS.map(function (x) { return '<div class="step reveal"><h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p></div>'; }).join('');
+  if (lista(C.PREGUNTAS)) document.getElementById('faqList').innerHTML = C.PREGUNTAS.map(function (x) { return '<details><summary>' + esc(x.pregunta) + '</summary><p>' + esc(x.respuesta) + '</p></details>'; }).join('');
 
   document.getElementById('sucGrid').innerHTML = sucs.map(function (s) {
     var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Funeraria La Popular, ' + s.direccion + ', Nicaragua');
