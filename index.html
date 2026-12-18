@@ -124,6 +124,30 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;paddin
   section{padding:64px 0}
   .cta{padding:32px}
 }
+
+/* CONSULTAR MI PLAN */
+.portal{background:linear-gradient(160deg,var(--deep),var(--dark));color:#fff}
+.portal .sec-head h2{color:var(--gold2)} .portal .sec-head p{color:#c9d6cc}
+.pbox{max-width:880px;margin:0 auto}
+.pform{background:rgba(255,255,255,.06);border:1px solid rgba(240,200,80,.3);border-radius:22px;padding:26px;display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
+.pform label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#c9d6cc;font-weight:500}
+.pform input{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#fff;font-size:16px;font-family:inherit;color:var(--txt)}
+.pform input:focus{outline:3px solid rgba(240,200,80,.5)}
+.pnote{text-align:center;color:#9fb3a5;font-size:13px;margin-top:14px}
+.perr{background:#fbe9e9;color:#a12b2b;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:14px}
+.pres{margin-top:26px;display:grid;gap:18px}
+.pcard{background:#fff;color:var(--txt);border-radius:20px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.pcard .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pcard h3{font-size:22px;color:var(--dark)}
+.pbadge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#e8f3eb;color:#1f7a3a}
+.pbadge.bad{background:#f7e0e0;color:#a12b2b} .pbadge.mut{background:#ececef;color:#666}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.kv div{background:var(--cream);border-radius:12px;padding:10px 12px}
+.kv small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.kv b{font-size:17px}
+.pbar{height:10px;background:#eee;border-radius:10px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold))}
+.pays{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}.pays th,.pays td{padding:8px;border-bottom:1px solid var(--line);text-align:left}.pays .r{text-align:right}
+@media(max-width:720px){.pform{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -135,6 +159,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;paddin
       <a href="#servicios">Servicios</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#sucursales">Sucursales</a>
+      <a href="#mi-plan">Consultar mi plan</a>
       <a href="#contacto" class="btn gold" style="padding:10px 20px">Contáctenos</a>
     </nav>
     <button class="burger" aria-label="Menú" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
@@ -183,6 +208,22 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;paddin
   </div>
 </section>
 
+<section class="portal" id="mi-plan">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Clientes con plan</span><h2>Consultar mi plan</h2><p>Vea sus cuotas pagadas, su saldo y si está al día.</p></div>
+    <div class="pbox">
+      <form class="pform" id="pform" autocomplete="off">
+        <label>Número de cédula<input id="pced" placeholder="000-000000-0000X" required></label>
+        <label>Últimos 4 dígitos de su teléfono<input id="ptel" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="0000" required></label>
+        <button class="btn gold" id="pbtn" type="submit">Consultar</button>
+      </form>
+      <p class="pnote">🔒 Sus datos solo se usan para esta consulta. Si su teléfono cambió, llámenos para actualizarlo.</p>
+      <div id="perr"></div>
+      <div class="pres" id="pres"></div>
+    </div>
+  </div>
+</section>
+
 <section id="sucursales">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Dónde estamos</span><h2>Nuestras sucursales</h2><p>Visítenos o llámenos. Estamos para servirle.</p></div>
@@ -204,7 +245,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;paddin
     <div class="cols">
       <div><img src="img/logo.png" alt="Funeraria La Popular" style="width:200px;margin-bottom:10px"><p style="margin:0">Acompañándole con respeto y dignidad.</p></div>
       <div><h4>Sucursales</h4><div id="ftSucs"></div></div>
-      <div><h4>Enlaces</h4><a href="#servicios">Servicios</a><a href="#sucursales">Sucursales</a><a id="appLink" href="#" target="_blank" rel="noopener">🔐 Acceso del personal</a></div>
+      <div><h4>Enlaces</h4><a href="#servicios">Servicios</a><a href="#sucursales">Sucursales</a><a href="#mi-plan">Consultar mi plan</a><a id="appLink" href="#" target="_blank" rel="noopener">🔐 Acceso del personal</a></div>
     </div>
     <div class="bottom"><span>© <span id="yr"></span> Funeraria La Popular. Chinandega, Nicaragua.</span><span>funerarialapopular.com</span></div>
   </div>
@@ -232,6 +273,38 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;paddin
   var wa = digits(C.WHATSAPP);
   if (wa) document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola, quisiera información sobre los servicios de Funeraria La Popular.'); a.classList.remove('hidden'); });
 
+
+  /* ---- Consultar mi plan ---- */
+  var money = function (n) { return 'US$ ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fdate = function (s) { if (!s) return ''; var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  var pf = document.getElementById('pform');
+  if (!C.API_URL) document.getElementById('mi-plan').style.display = 'none';
+  pf.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = document.getElementById('pbtn'), err = document.getElementById('perr'), res = document.getElementById('pres');
+    err.innerHTML = ''; res.innerHTML = ''; btn.disabled = true; btn.textContent = 'Consultando…';
+    fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow',
+      body: JSON.stringify({ api: 'portal', cedula: document.getElementById('pced').value.trim(), tel: document.getElementById('ptel').value.trim() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error);
+        var r = j.result, h = '<div class="pcard"><div class="top"><div><span class="eyebrow" style="margin:0">Bienvenido(a)</span><h3>' + esc(r.nombre) + '</h3></div><span style="color:var(--mut)">Consultado el ' + fdate(r.consultado) + '</span></div></div>';
+        if (!r.planes.length) h += '<div class="pcard"><p style="margin:0">No encontramos planes a su nombre. Si tiene dudas, llámenos.</p></div>';
+        r.planes.forEach(function (p) {
+          var pct = p.total ? Math.min(100, p.pagado / p.total * 100) : 0;
+          var est = p.estado === 'Activo' ? (p.cuotasAtraso ? '<span class="pbadge bad">' + p.cuotasAtraso + ' cuota(s) pendiente(s)</span>' : '<span class="pbadge">Al día ✓</span>') : '<span class="pbadge mut">' + esc(p.estado) + '</span>';
+          h += '<div class="pcard"><div class="top"><div><span class="eyebrow" style="margin:0">Plan · ' + esc(p.numero) + '</span><h3>' + esc(p.descripcion) + '</h3>' + (p.beneficiarios ? '<div style="color:var(--mut)">Beneficiario(s): ' + esc(p.beneficiarios) + '</div>' : '') + '</div>' + est + '</div>' +
+            '<div class="kv"><div><small>Valor del plan</small><b>' + money(p.total) + '</b></div><div><small>Pagado</small><b style="color:#1f7a3a">' + money(p.pagado) + '</b></div><div><small>Saldo</small><b>' + money(p.saldo) + '</b></div><div><small>Cuota mensual</small><b>' + money(p.cuota) + '</b></div><div><small>Día de pago</small><b>' + esc(p.diaPago) + ' de cada mes</b></div></div>' +
+            '<div class="pbar"><i style="width:' + pct.toFixed(1) + '%"></i></div><div style="color:var(--mut);margin-top:4px;font-size:14px">' + pct.toFixed(0) + '% pagado</div>' +
+            (p.atraso ? '<p style="color:#a12b2b;margin:12px 0 0"><b>Pendiente: ' + money(p.atraso) + '</b></p>' : '') +
+            (p.pagos.length ? '<table class="pays"><tr><th>Recibo</th><th>Fecha</th><th class="r">Monto</th></tr>' + p.pagos.map(function (g) { return '<tr><td>' + esc(g.numero) + '</td><td>' + fdate(g.fecha) + '</td><td class="r">' + money(g.monto) + '</td></tr>'; }).join('') + '</table>' : '<p style="color:var(--mut)">Aún no hay abonos registrados.</p>') + '</div>';
+        });
+        res.innerHTML = h;
+        res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(function (e) { err.innerHTML = '<div class="perr">' + esc(e.message || 'No se pudo consultar. Intente más tarde o llámenos.') + '</div>'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Consultar'; });
+  });
   document.getElementById('appLink').href = C.APP_URL || '#';
   document.getElementById('yr').textContent = new Date().getFullYear();
 

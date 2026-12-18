@@ -7,6 +7,8 @@ window.FUNERARIA = {
   LEMA: 'Acompañándole con respeto y dignidad',
   // Número de WhatsApp (solo números, con 505). Déjelo vacío si aún no tienen WhatsApp.
   WHATSAPP: '',
+  // Dirección del sistema en Google (para "Consultar mi plan")
+  API_URL: 'https://script.google.com/macros/s/AKfycbwL7LGyW7M79yh2o9SMRie3mzwKuGcZB5S9A-7Sh-0iM2Y_JXcdCxC-Gmd2Ec2cQWBo_g/exec',
   // Enlace del sistema para el personal
   APP_URL: 'https://app.funerarialapopular.com',
   SUCURSALES: [
