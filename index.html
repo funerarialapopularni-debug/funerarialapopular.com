@@ -194,6 +194,12 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 .fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.45);z-index:60}
 .fab svg{width:30px;height:30px}
 
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px;align-items:start}
+.galeria figure{margin:0;background:var(--card);border:1px solid var(--line);padding:10px 10px 14px;box-shadow:0 20px 40px -28px rgba(60,40,10,.5)}
+.galeria figure:nth-child(1){transform:rotate(-1deg)}.galeria figure:nth-child(3){transform:rotate(1deg)}
+.galeria img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover;display:block}
+.galeria figcaption{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.3}
+@media (max-width:920px){.galeria{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.galeria figure{transform:none!important}}
 @media (max-width:920px){
   .links{position:fixed;top:78px;left:0;right:0;background:var(--paper);flex-direction:column;padding:22px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:.3s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
   .links.open{transform:none}
@@ -333,7 +339,18 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
       <p class="p1" data-t="nosotrosP1">En Funeraria La Popular sabemos que perder a un ser querido es de los momentos más duros de la vida. Por eso tratamos a cada familia como trataríamos a la nuestra: con respeto, paciencia y palabras claras.</p>
       <p data-t="nosotrosP2">Tenemos una sucursal en Chinandega y otra en El Viejo, para estar cerca cuando nos necesite. También ofrecemos planes para que pueda prepararse con tiempo y pagar poco a poco.</p>
     </div>
-    <figure class="frame foto reveal"><img src="img/frente.jpg?v=1" alt="Frente de Funeraria La Popular" loading="lazy" width="900" height="844"><figcaption data-t="fotoTexto">Nuestra funeraria: aquí le atendemos con respeto y dignidad.</figcaption></figure>
+    <figure class="frame foto reveal"><img src="img/frente.jpg?v=2" alt="Frente de Funeraria La Popular" loading="lazy" width="864" height="900"><figcaption data-t="fotoTexto">Nuestra funeraria: aquí le atendemos con respeto y dignidad.</figcaption></figure>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Conózcanos</span><h2 data-t="galTitulo">Nuestra casa y nuestra carroza</h2><div class="orn"><svg><use href="#i-orn"/></svg></div><p data-t="galTexto">Instalaciones limpias y dignas, y una carroza propia para acompañar a su familia hasta el último adiós.</p></div>
+    <div class="galeria">
+      <figure class="reveal"><img src="img/frente2.jpg?v=1" alt="Fachada de Funeraria La Popular" loading="lazy" width="800" height="800"><figcaption data-t="gal1">Nuestra sala de exhibición de ataúdes</figcaption></figure>
+      <figure class="reveal"><img src="img/carroza1.jpg?v=1" alt="Carroza fúnebre de Funeraria La Popular" loading="lazy" width="800" height="600"><figcaption data-t="gal2">Carroza propia, gratis dentro de Chinandega</figcaption></figure>
+      <figure class="reveal"><img src="img/carroza2.jpg?v=1" alt="Carroza fúnebre vista de atrás" loading="lazy" width="800" height="467"><figcaption data-t="gal3">Siempre limpia y lista para servirle</figcaption></figure>
+    </div>
   </div>
 </section>
 
