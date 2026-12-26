@@ -77,8 +77,9 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(60,40,10,.4)}
 /* Portada */
 .hero{padding:70px 0 90px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.5px}
-.hero h1 i{color:var(--gold);font-weight:600}
+.hero .ht{font-size:clamp(42px,6vw,72px);letter-spacing:-.5px}
+.hero .ht i{color:var(--gold);font-weight:600}
+h1.kicker{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--gold);font-weight:700}
 .hero .lead{font-size:19px;color:var(--mut);max-width:520px;margin:22px 0 30px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .sign{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
@@ -247,8 +248,8 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
 <section class="hero" id="inicio">
   <div class="wrap">
     <div class="reveal">
-      <span class="kicker">Funeraria La Popular · Funeraria en Chinandega y El Viejo</span>
-      <h1><span data-t="heroTitulo">En los momentos difíciles,</span> <i data-t="heroResaltado">no está solo.</i></h1>
+      <h1 class="kicker">Funeraria La Popular · Funeraria en Chinandega y El Viejo</h1>
+      <h2 class="ht"><span data-t="heroTitulo">En los momentos difíciles,</span> <i data-t="heroResaltado">no está solo.</i></h2>
       <p class="lead" data-t="heroTexto">Somos una funeraria de Chinandega que acompaña a las familias con respeto, cercanía y dignidad. Nosotros nos encargamos de los detalles para que usted pueda despedirse en paz.</p>
       <div class="ctas">
         <a class="btn gold" href="#sucursales"><svg><use href="#i-phone"/></svg>Llamar ahora</a>
