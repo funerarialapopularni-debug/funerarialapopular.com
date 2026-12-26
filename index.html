@@ -379,7 +379,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
     <div class="cols">
       <div><img src="img/logo.png?v=2" alt="Funeraria La Popular" style="width:210px;margin-bottom:12px"><p style="margin:0" data-t="LEMA">Acompañándole con respeto y dignidad</p></div>
       <div><h4>Sucursales</h4><div id="ftSucs"></div></div>
-      <div><h4>Enlaces</h4><a href="#servicio">El servicio</a><a href="#mi-plan">Consultar mi plan</a><a href="#sucursales">Sucursales</a><a id="appLink" href="#" target="_blank" rel="noopener">Acceso del personal</a></div>
+      <div><h4>Enlaces</h4><a href="#servicio">El servicio</a><a href="#mi-plan">Consultar mi plan</a><a href="#sucursales">Sucursales</a></div>
     </div>
     <div class="bottom"><span>© <span id="yr"></span> Funeraria La Popular · Chinandega, Nicaragua</span><span>funerarialapopular.com</span></div>
   </div>
@@ -453,7 +453,6 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
       .catch(function (e) { err.innerHTML = '<div class="perr">' + esc(e.message || 'No se pudo consultar. Intente más tarde o llámenos.') + '</div>'; })
       .then(function () { btn.disabled = false; btn.textContent = 'Consultar'; });
   });
-  document.getElementById('appLink').href = C.APP_URL || '#';
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 }) : null;
