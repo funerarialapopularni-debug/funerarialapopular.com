@@ -83,12 +83,8 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(60,40,10,.4)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .sign{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .hero .sign b{display:block;font-family:var(--serif);font-size:22px;color:var(--green)}
-.arch{position:relative;justify-self:center;width:100%;max-width:430px;aspect-ratio:4/5;border-radius:220px 220px 6px 6px;
-  background:radial-gradient(circle at 50% 35%,#24503a,var(--green) 70%);box-shadow:0 30px 60px -30px rgba(18,41,28,.8);display:flex;align-items:center;justify-content:center;padding:40px}
-.arch:before{content:"";position:absolute;inset:12px;border-radius:208px 208px 3px 3px;border:1.5px solid rgba(226,181,78,.55)}
-.arch:after{content:"";position:absolute;inset:20px;border-radius:200px 200px 2px 2px;border:1px solid rgba(226,181,78,.25)}
-.arch img{width:92%;position:relative;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
-.arch .tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--goldsoft);padding:8px 18px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--green);white-space:nowrap;box-shadow:0 8px 20px -10px rgba(60,40,10,.5);z-index:2}
+.arch{justify-self:center;width:100%;max-width:470px;display:flex;align-items:center;justify-content:center}
+.arch img{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(40,30,10,.28))}
 
 /* Versículo */
 .verse{background:var(--green) var(--grain);color:#efe3c3;text-align:center;padding:70px 0}
@@ -172,14 +168,6 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(60,40,10,.4)}
 .suc .d svg{width:20px;height:20px;flex-shrink:0;color:var(--gold);margin-top:4px}
 .suc .act{display:flex;gap:10px;flex-wrap:wrap}
 
-/* Preguntas */
-.faq{max-width:800px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--line);padding:6px 0}
-.faq summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--green);padding:14px 40px 14px 0;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:6px;top:8px;font-size:30px;color:var(--gold);font-weight:400;transition:transform .25s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq details p{margin:0 0 18px;color:var(--mut)}
 
 /* Llamado + pie */
 .cta{background:var(--card);border:1px solid var(--line);outline:1px solid var(--goldsoft);outline-offset:-10px;padding:54px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
@@ -207,7 +195,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   .topbar .wrap{justify-content:center;text-align:center}
   .hero .wrap,.pack,.about,footer .cols{grid-template-columns:1fr}
   .hero{padding-top:40px}
-  .arch{max-width:290px;order:-1}
+  .arch{max-width:300px;order:-1}
   .svcs{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .ticket{transform:none;padding:30px 22px}
@@ -269,7 +257,7 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
       </div>
       <div class="sign"><div><b>Chinandega</b>Sucursal</div><div><b>El Viejo</b>Sucursal</div></div>
     </div>
-    <div class="arch reveal"><img src="img/logo.png?v=2" alt="Funeraria La Popular"><span class="tag" data-t="LEMA">Acompañándole con respeto y dignidad</span></div>
+    <div class="arch reveal"><img src="img/logo.png?v=2" alt="Funeraria La Popular"></div>
   </div>
 </section>
 
@@ -377,18 +365,6 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   </div>
 </section>
 
-<section class="alt" id="preguntas">
-  <div class="wrap">
-    <div class="head reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2><div class="orn"><svg><use href="#i-orn"/></svg></div></div>
-    <div class="faq reveal" id="faqList">
-      <details><summary>¿Qué incluye el precio del ataúd?</summary><p>Cada ataúd se vende como un paquete completo: incluye el acompañamiento, la carroza fúnebre y las sillas.</p></details>
-      <details><summary>¿La carroza tiene costo?</summary><p>Dentro de Chinandega la carroza no tiene costo. Fuera de Chinandega tiene un costo adicional según el lugar; con gusto se lo indicamos al momento de cotizar.</p></details>
-      <details><summary>¿Puedo pagar con tiempo o en cuotas?</summary><p>Sí. Ofrecemos planes para pagar poco a poco y también puede dejar pagado su ataúd por adelantado. Visítenos o llámenos y le explicamos las opciones.</p></details>
-      <details><summary>¿Cómo reviso cuánto me falta de mi plan?</summary><p>En la sección <a href="#mi-plan">Consultar mi plan</a> escriba su cédula y los últimos 4 dígitos de su teléfono. Verá sus pagos, su saldo y si está al día.</p></details>
-    </div>
-  </div>
-</section>
-
 <section id="contacto">
   <div class="wrap">
     <div class="cta reveal">
@@ -428,7 +404,6 @@ footer .bottom{border-top:1px solid rgba(226,181,78,.15);margin-top:36px;padding
   if (lista(C.INCLUYE)) document.getElementById('incList').innerHTML = C.INCLUYE.map(function (x) { return '<li><svg><use href="#' + icono(x.titulo) + '"/></svg><div><b>' + esc(x.titulo) + '</b><span>' + esc(x.texto) + '</span></div></li>'; }).join('');
   if (lista(C.SERVICIOS)) document.getElementById('svcList').innerHTML = C.SERVICIOS.map(function (x) { return '<div class="svc"><svg><use href="#' + icono(x.titulo) + '"/></svg><h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p></div>'; }).join('');
   if (lista(C.PASOS)) document.getElementById('pasosList').innerHTML = C.PASOS.map(function (x) { return '<div class="step reveal"><h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p></div>'; }).join('');
-  if (lista(C.PREGUNTAS)) document.getElementById('faqList').innerHTML = C.PREGUNTAS.map(function (x) { return '<details><summary>' + esc(x.pregunta) + '</summary><p>' + esc(x.respuesta) + '</p></details>'; }).join('');
 
   document.getElementById('sucGrid').innerHTML = sucs.map(function (s) {
     var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Funeraria La Popular, ' + s.direccion + ', Nicaragua');
